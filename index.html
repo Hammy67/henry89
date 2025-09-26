@@ -8,7 +8,7 @@
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background-color: #003366;
+      background-color: #003366; /* Blue background */
       color: #ffffff;
     }
     header {
@@ -38,6 +38,14 @@
       border-radius: 8px;
       margin: 5px 0;
     }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #001f44;
+    }
+    footer a {
+      color: #66ccff;
+    }
   </style>
 </head>
 <body>
@@ -63,8 +71,12 @@
     </section>
   </main>
 
+  <footer>
+    <p>Visit the official <a href="https://www.ncaa.com/sports/icehockey-men/d1" target="_blank">NCAA Hockey Website</a></p>
+  </footer>
+
   <script>
-    // === NCAA College Hockey Teams List ===
+    // === NCAA College Hockey Teams (D1) ===
     const teams = [
       "Air Force","Alaska Anchorage","Alaska Fairbanks","American International",
       "Arizona State","Army West Point","Bemidji State","Boston College",
@@ -79,15 +91,15 @@
       "Stonehill","Union","Vermont","Western Michigan","Wisconsin","Yale"
     ];
 
-    // === Demo Dataset (replace with real API later) ===
+    // === Demo Scores/Schedules (replace with API later) ===
     const games = [
       { date: "2025-10-05", home: "Michigan", away: "Wisconsin", homeScore: 4, awayScore: 2, status: "Final" },
       { date: "2025-10-06", home: "Minnesota", away: "North Dakota", homeScore: 3, awayScore: 3, status: "OT" },
-      { date: "2025-10-12", home: "Boston College", away: "Boston Univ.", status: "Scheduled" },
+      { date: "2025-10-12", home: "Boston College", away: "Boston University", status: "Scheduled" },
       { date: "2025-10-14", home: "Denver", away: "Colorado College", status: "Scheduled" },
     ];
 
-    // Populate dropdown with all NCAA teams
+    // Populate dropdown with teams
     function populateTeams() {
       const sel = document.getElementById("teamDropdown");
       teams.forEach(t => {
@@ -98,6 +110,7 @@
       });
     }
 
+    // Render scores/schedule
     function render() {
       const teamFilter = document.getElementById("teamDropdown").value;
       const scoresContainer = document.getElementById("scores-container");
@@ -130,8 +143,8 @@
       });
     }
 
+    // Event + Init
     document.getElementById("teamDropdown").addEventListener("change", render);
-
     window.addEventListener("load", () => {
       populateTeams();
       render();
