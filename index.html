@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>College Hockey Profile</title>
+  <title>NCAA College Hockey Hub</title>
   <style>
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background-color: #003366; /* dark blue */
+      background-color: #003366;
       color: #ffffff;
     }
     header {
@@ -23,9 +23,7 @@
       padding: 5px;
       border-radius: 5px;
     }
-    main {
-      padding: 20px;
-    }
+    main { padding: 20px; }
     section {
       margin-bottom: 30px;
     }
@@ -66,7 +64,22 @@
   </main>
 
   <script>
-    // Demo dataset (replace with API calls later)
+    // === NCAA College Hockey Teams List ===
+    const teams = [
+      "Air Force","Alaska Anchorage","Alaska Fairbanks","American International",
+      "Arizona State","Army West Point","Bemidji State","Boston College",
+      "Boston University","Bowling Green","Brown","Canisius","Clarkson",
+      "Colgate","Colorado College","Cornell","Dartmouth","Denver","Ferris State",
+      "Harvard","Holy Cross","Lake Superior State","Long Island","Maine","Massachusetts",
+      "Massachusetts Lowell","Merrimack","Miami (OH)","Michigan","Michigan State",
+      "Michigan Tech","Minnesota","Minnesota Duluth","Minnesota State","Nebraska Omaha",
+      "New Hampshire","Niagara","North Dakota","Northeastern","Northern Michigan",
+      "Notre Dame","Ohio State","Penn State","Princeton","Providence","Quinnipiac",
+      "Rensselaer","Robert Morris","Sacred Heart","St. Cloud State","St. Lawrence",
+      "Stonehill","Union","Vermont","Western Michigan","Wisconsin","Yale"
+    ];
+
+    // === Demo Dataset (replace with real API later) ===
     const games = [
       { date: "2025-10-05", home: "Michigan", away: "Wisconsin", homeScore: 4, awayScore: 2, status: "Final" },
       { date: "2025-10-06", home: "Minnesota", away: "North Dakota", homeScore: 3, awayScore: 3, status: "OT" },
@@ -74,9 +87,9 @@
       { date: "2025-10-14", home: "Denver", away: "Colorado College", status: "Scheduled" },
     ];
 
+    // Populate dropdown with all NCAA teams
     function populateTeams() {
       const sel = document.getElementById("teamDropdown");
-      const teams = [...new Set(games.flatMap(g => [g.home, g.away]))];
       teams.forEach(t => {
         const opt = document.createElement("option");
         opt.value = t;
